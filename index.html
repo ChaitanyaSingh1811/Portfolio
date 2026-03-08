@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chaitanya Singh — ML Engineer</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Fonts: Syne (display) | DM Mono (labels/code) | Outfit (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- Remix Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ==============================
+       CUSTOM CURSOR
+  ============================== -->
+  <div class="cursor-dot"  id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ==============================
+       PARTICLE CANVAS (background)
+  ============================== -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- ==============================
+       GRAIN / NOISE OVERLAY
+  ============================== -->
+  <div class="noise-overlay"></div>
+
+  <!-- ==============================
+       NAVBAR
+  ============================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <span class="lb">&lt;</span>CS<span class="lb">/&gt;</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero"     class="nav-link">Home</a></li>
+      <li><a href="#about"    class="nav-link">About</a></li>
+      <li><a href="#skills"   class="nav-link">Skills</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#research" class="nav-link">Research</a></li>
+      <li><a href="#contact"  class="nav-link">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ==============================
+       HERO
+  ============================== -->
+  <section id="hero" class="section hero-section">
+    <div class="hero-inner">
+
+      <!-- Text -->
+      <div class="hero-text">
+        <p class="hero-eyebrow"><span class="eyebrow-line"></span>Hello, World! I'm</p>
+        <h1 class="hero-name">
+          Chaitanya <span class="name-accent">Singh</span>
+        </h1>
+        <div class="typing-wrapper">
+          <span class="typing-prefix">$ </span>
+          <span id="typingText" class="typing-text"></span>
+          <span class="typing-cursor">█</span>
+        </div>
+        <p class="hero-tagline">
+          Building intelligent systems at the frontier of
+          <em class="glow-text">Machine Learning</em> &amp; <em class="glow-text">Quantum Computing</em>.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary"><i class="ri-code-s-slash-line"></i> View Projects</a>
+          <a href="#contact"  class="btn btn-ghost"><i class="ri-send-plane-2-line"></i> Get In Touch</a>
+        </div>
+        <div class="hero-socials">
+          <a href="https://github.com"   target="_blank" rel="noopener" class="social-pill"><i class="ri-github-fill"></i> GitHub</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-pill"><i class="ri-linkedin-box-fill"></i> LinkedIn</a>
+          <a href="mailto:chaitanyasingh1811@gmail.com" class="social-pill"><i class="ri-mail-fill"></i> Email</a>
+        </div>
+      </div>
+
+      <!-- Avatar -->
+      <div class="avatar-container" id="avatarContainer">
+        <div class="avatar-glow-ring"></div>
+        <div class="avatar-glow-ring ring2"></div>
+        <div class="avatar-card" id="avatarCard">
+          <div class="avatar-initials">CS</div>
+          <span class="float-badge" style="--dx:115%;--dy:8%;--d:0s">🤖</span>
+          <span class="float-badge" style="--dx:-35%;--dy:5%;--d:0.6s">🧠</span>
+          <span class="float-badge" style="--dx:110%;--dy:72%;--d:1.2s">⚛️</span>
+          <span class="float-badge" style="--dx:-30%;--dy:68%;--d:1.8s">💡</span>
+        </div>
+        <div class="status-badge"><span class="status-dot"></span>Open to Opportunities</div>
+      </div>
+
+    </div><!-- /.hero-inner -->
+
+    <div class="scroll-indicator">
+      <span>scroll</span>
+      <div class="scroll-track"><div class="scroll-thumb"></div></div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       ABOUT
+  ============================== -->
+  <section id="about" class="section about-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label"><span class="label-num">01.</span> about_me</span>
+        <h2 class="section-title">Who I Am</h2>
+        <div class="title-bar"></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-left">
+          <p class="about-desc reveal">
+            AI &amp; ML undergraduate at <span class="hl">VIT Chennai</span> with hands-on experience in
+            machine learning, deep learning, and end-to-end AI systems. IEEE-published researcher
+            in <span class="hl">Quantum Machine Learning</span> with strong fundamentals in data
+            structures and algorithms.
+          </p>
+          <p class="about-desc reveal" style="margin-top:1.1rem">
+            I thrive at the boundary between research and engineering — from training quantum-classical
+            hybrid models to deploying low-latency ML inference pipelines. When I'm not optimising
+            accuracy, I'm exploring novel quantum circuit embeddings.
+          </p>
+
+          <!-- Education card -->
+          <div class="info-card reveal">
+            <div class="info-icon"><i class="ri-graduation-cap-fill"></i></div>
+            <div class="info-body">
+              <h4>B.Tech — CSE (AI &amp; ML)</h4>
+              <p>Vellore Institute of Technology, Chennai</p>
+              <div class="info-meta">
+                <span><i class="ri-calendar-2-line"></i> 2023 – 2027</span>
+                <span class="pill-accent">CGPA 8.24</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- DSA card -->
+          <div class="info-card reveal" style="--card-accent:#f59e0b">
+            <div class="info-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"><i class="ri-terminal-box-fill"></i></div>
+            <div class="info-body">
+              <h4>Data Structures &amp; Algorithms</h4>
+              <p>Arrays · Linked Lists · Trees · Graphs · Hashing · Binary Search · Recursion · Greedy · DP · Complexity Analysis</p>
+            </div>
+          </div>
+
+          <!-- Certs -->
+          <div class="cert-row reveal">
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="cert-chip"><i class="ri-award-fill"></i> IBM — Generative AI</a>
+            <span class="cert-chip"><i class="ri-file-paper-2-fill"></i> IEEE ICCCNT 2024</span>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="about-stats reveal">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="ri-brain-fill"></i></div>
+            <div class="stat-num-wrap">
+              <span class="stat-num counter" data-target="94.64" data-decimals="2">0</span><span class="stat-unit">%</span>
+            </div>
+            <p>Quantum ML<br/>Test Accuracy</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="ri-file-text-fill"></i></div>
+            <div class="stat-num-wrap">
+              <span class="stat-num counter" data-target="1" data-decimals="0">0</span><span class="stat-unit">+</span>
+            </div>
+            <p>IEEE<br/>Publications</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="ri-code-box-fill"></i></div>
+            <div class="stat-num-wrap">
+              <span class="stat-num counter" data-target="5" data-decimals="0">0</span><span class="stat-unit">+</span>
+            </div>
+            <p>End-to-End<br/>Projects</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="ri-time-fill"></i></div>
+            <div class="stat-num-wrap">
+              <span class="stat-num counter" data-target="3" data-decimals="0">0</span><span class="stat-unit">+</span>
+            </div>
+            <p>Years<br/>Coding</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       SKILLS
+  ============================== -->
+  <section id="skills" class="section skills-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label"><span class="label-num">02.</span> tech_stack</span>
+        <h2 class="section-title">Skills &amp; Tools</h2>
+        <div class="title-bar"></div>
+      </div>
+
+      <div class="skills-categories">
+        <div class="skill-group reveal">
+          <h3 class="skill-group-title"><i class="ri-code-s-slash-line"></i> Programming Languages</h3>
+          <div class="skill-pills">
+            <span class="skill-pill lang">Python</span>
+            <span class="skill-pill lang">Java</span>
+            <span class="skill-pill lang">C</span>
+            <span class="skill-pill lang">C++</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <h3 class="skill-group-title"><i class="ri-brain-line"></i> Machine Learning &amp; Deep Learning</h3>
+          <div class="skill-pills">
+            <span class="skill-pill ml">Supervised Learning</span>
+            <span class="skill-pill ml">Unsupervised Learning</span>
+            <span class="skill-pill ml">Neural Networks</span>
+            <span class="skill-pill ml">CNNs</span>
+            <span class="skill-pill ml">Transfer Learning</span>
+            <span class="skill-pill ml">Feature Engineering</span>
+            <span class="skill-pill ml">Hyperparameter Tuning</span>
+            <span class="skill-pill ml">Regularization</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <h3 class="skill-group-title"><i class="ri-stack-line"></i> Frameworks &amp; Libraries</h3>
+          <div class="skill-pills">
+            <span class="skill-pill fw">TensorFlow</span>
+            <span class="skill-pill fw">PyTorch</span>
+            <span class="skill-pill fw">Scikit-learn</span>
+            <span class="skill-pill fw">NumPy</span>
+            <span class="skill-pill fw">Pandas</span>
+            <span class="skill-pill fw">Pennylane</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <h3 class="skill-group-title"><i class="ri-eye-line"></i> NLP &amp; Computer Vision</h3>
+          <div class="skill-pills">
+            <span class="skill-pill nlp">Transformer Models</span>
+            <span class="skill-pill nlp">Embeddings</span>
+            <span class="skill-pill nlp">Image Classification</span>
+            <span class="skill-pill nlp">Object Detection</span>
+            <span class="skill-pill nlp">Data Augmentation</span>
+            <span class="skill-pill nlp">ASR / Whisper</span>
+            <span class="skill-pill nlp">RAG Pipelines</span>
+            <span class="skill-pill nlp">LLMs</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <h3 class="skill-group-title"><i class="ri-tools-line"></i> Systems &amp; Tools</h3>
+          <div class="skill-pills">
+            <span class="skill-pill tools">Git / GitHub</span>
+            <span class="skill-pill tools">Linux</span>
+            <span class="skill-pill tools">Docker</span>
+            <span class="skill-pill tools">REST APIs</span>
+            <span class="skill-pill tools">Flask</span>
+            <span class="skill-pill tools">WebRTC</span>
+            <span class="skill-pill tools">Socket.IO</span>
+            <span class="skill-pill tools">Streamlit</span>
+            <span class="skill-pill tools">VS Code</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <h3 class="skill-group-title"><i class="ri-database-2-line"></i> Databases &amp; Cloud</h3>
+          <div class="skill-pills">
+            <span class="skill-pill cloud">MySQL</span>
+            <span class="skill-pill cloud">PostgreSQL</span>
+            <span class="skill-pill cloud">AWS EC2</span>
+            <span class="skill-pill cloud">AWS S3</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress bars -->
+      <div class="skill-bars-wrap reveal">
+        <h3 class="skill-bars-title">Core Proficiency</h3>
+        <div class="skill-bars">
+          <div class="bar-item">
+            <div class="bar-label"><span>Python</span><span class="bar-pct">92%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="92"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label"><span>Machine Learning</span><span class="bar-pct">88%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="88"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label"><span>Deep Learning / NLP</span><span class="bar-pct">82%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="82"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label"><span>Quantum ML</span><span class="bar-pct">75%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="75"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label"><span>MLOps / Deployment</span><span class="bar-pct">70%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="70"></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==============================
+       PROJECTS
+  ============================== -->
+  <section id="projects" class="section projects-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label"><span class="label-num">03.</span> projects</span>
+        <h2 class="section-title">What I've Built</h2>
+        <div class="title-bar"></div>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- Project 1 -->
+        <article class="project-card reveal" tabindex="0">
+          <div class="project-card-inner">
+            <div class="project-header">
+              <div class="project-icon-wrap"><i class="ri-phone-line"></i></div>
+              <div class="project-links">
+                <a href="#" aria-label="GitHub" class="proj-link"><i class="ri-github-fill"></i></a>
+                <a href="#" aria-label="Live demo" class="proj-link"><i class="ri-external-link-line"></i></a>
+              </div>
+            </div>
+            <h3 class="project-title">SalesMS</h3>
+            <p class="project-subtitle">Real-Time AI-Powered Call Analytics Platform</p>
+            <p class="project-role"><i class="ri-user-fill"></i> ML Engineer / Backend Engineer (Team)</p>
+            <ul class="project-bullets">
+              <li>Designed and implemented the server-side <strong>ML inference pipeline</strong> using Whisper to generate transcripts &amp; structured analytics from live audio streams.</li>
+              <li>Engineered a secure, modular backend exposing ML inference via <strong>REST APIs</strong> enabling authenticated real-time ingestion and analytics delivery.</li>
+              <li>Optimised end-to-end data flow across <strong>WebRTC, Socket.IO</strong> and AI services for low-latency, reliable inference with security-by-design.</li>
+              <li>Collaborated in a team to build real-time sales insights and risk detection from streaming audio.</li>
+            </ul>
+            <div class="project-tags">
+              <span>Python</span><span>Flask</span><span>WebRTC</span>
+              <span>Whisper</span><span>Socket.IO</span><span>REST APIs</span><span>Twilio</span>
+            </div>
+          </div>
+          <div class="project-glow-border"></div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card reveal" tabindex="0">
+          <div class="project-card-inner">
+            <div class="project-header">
+              <div class="project-icon-wrap" style="background:linear-gradient(135deg,#a855f7,#06b6d4)"><i class="ri-mic-line"></i></div>
+              <div class="project-links">
+                <a href="#" aria-label="GitHub" class="proj-link"><i class="ri-github-fill"></i></a>
+                <a href="#" aria-label="Live demo" class="proj-link"><i class="ri-external-link-line"></i></a>
+              </div>
+            </div>
+            <h3 class="project-title">Speech-Language Assessment</h3>
+            <p class="project-subtitle">Multilingual Explainable AI Platform</p>
+            <p class="project-role"><i class="ri-user-fill"></i> ML Engineer (Team)</p>
+            <ul class="project-bullets">
+              <li>Built a multilingual speech-language assessment platform combining <strong>ASR</strong>, rule-based scoring and <strong>Explainable AI</strong> for transparent, clinician-aligned pronunciation feedback.</li>
+              <li>Owned the <strong>RAG pipeline</strong>, designing retrieval-grounded SOAP-style summaries; integrated LLMs strictly for explanation — not scoring.</li>
+              <li>Integrated explainability with ASR and scoring components to generate end-to-end, auditable assessment reports.</li>
+            </ul>
+            <div class="project-tags">
+              <span>Python</span><span>Whisper</span><span>RAG</span>
+              <span>LLMs</span><span>Streamlit</span><span>JSON</span>
+            </div>
+          </div>
+          <div class="project-glow-border"></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       RESEARCH / PUBLICATIONS
+  ============================== -->
+  <section id="research" class="section research-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label"><span class="label-num">04.</span> research</span>
+        <h2 class="section-title">Publications</h2>
+        <div class="title-bar"></div>
+      </div>
+
+      <div class="pub-card reveal">
+        <div class="pub-badge">IEEE</div>
+        <div class="pub-body">
+          <h3 class="pub-title">
+            Quantum Kernel based Support Vector Machine with QAOA Embedding for
+            Improved Lung Cancer Prediction
+          </h3>
+          <p class="pub-venue">
+            <i class="ri-calendar-event-line"></i> IEEE ICCCNT 2024
+            &nbsp;·&nbsp;
+            <i class="ri-user-3-line"></i> Chaitanya Singh, et al.
+          </p>
+
+          <div class="pub-stats-row">
+            <div class="pub-stat-item">
+              <span class="pub-stat-num">94.64<span class="pub-stat-unit">%</span></span>
+              <span class="pub-stat-label">Test Accuracy</span>
+            </div>
+            <div class="pub-stat-item">
+              <span class="pub-stat-num">82.33<span class="pub-stat-unit">%</span></span>
+              <span class="pub-stat-label">AUC Score</span>
+            </div>
+            <div class="pub-stat-item">
+              <span class="pub-stat-num">4D</span>
+              <span class="pub-stat-label">PCA Features</span>
+            </div>
+          </div>
+
+          <ul class="pub-bullets">
+            <li>Proposed a <strong>Quantum Kernel SVM (QKSVM)</strong> using QAOA-based embedding for lung cancer prediction on limited clinical data.</li>
+            <li>Applied <strong>PCA-based feature reduction</strong> to 4D to optimise quantum computation while improving classification performance.</li>
+            <li>Achieved 94.64% test accuracy and 82.33% AUC — outperforming classical SVM variants under low-sample conditions.</li>
+            <li>Implemented and evaluated quantum circuits using <strong>Pennylane</strong> with simulated qubit-based architectures.</li>
+          </ul>
+
+          <a href="https://ieeexplore.ieee.org/document/10725077" target="_blank" rel="noopener" class="pub-link">
+            <i class="ri-external-link-line"></i> View on IEEE Xplore
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==============================
+       CONTACT
+  ============================== -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label"><span class="label-num">05.</span> contact</span>
+        <h2 class="section-title">Let's Connect</h2>
+        <div class="title-bar"></div>
+      </div>
+
+      <p class="contact-intro reveal">
+        I'm open to full-time, internship, and research opportunities in
+        <span class="hl">ML Engineering</span> and <span class="hl">AI Research</span>.
+        Reach out — I'd love to chat!
+      </p>
+
+      <div class="contact-grid">
+
+        <div class="contact-info reveal">
+          <a href="mailto:chaitanyasingh1811@gmail.com" class="contact-card">
+            <i class="ri-mail-fill"></i>
+            <div><span class="cc-label">Email</span><span class="cc-value">chaitanyasingh1811@gmail.com</span></div>
+          </a>
+          <a href="tel:+917500371179" class="contact-card">
+            <i class="ri-phone-fill"></i>
+            <div><span class="cc-label">Phone</span><span class="cc-value">+91 75003 71179</span></div>
+          </a>
+          <div class="contact-card no-link">
+            <i class="ri-map-pin-2-fill"></i>
+            <div><span class="cc-label">Location</span><span class="cc-value">Chennai, India</span></div>
+          </div>
+          <a href="https://github.com" target="_blank" rel="noopener" class="contact-card">
+            <i class="ri-github-fill"></i>
+            <div><span class="cc-label">GitHub</span><span class="cc-value">github.com/chaitanyasingh</span></div>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener" class="contact-card">
+            <i class="ri-linkedin-box-fill"></i>
+            <div><span class="cc-label">LinkedIn</span><span class="cc-value">linkedin.com/in/chaitanyasingh</span></div>
+          </a>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm" autocomplete="off">
+          <div class="form-group">
+            <label for="fname">Name</label>
+            <input type="text"  id="fname"    placeholder="Your name"           required />
+          </div>
+          <div class="form-group">
+            <label for="femail">Email</label>
+            <input type="email" id="femail"   placeholder="you@example.com"     required />
+          </div>
+          <div class="form-group">
+            <label for="fmsg">Message</label>
+            <textarea id="fmsg" rows="5" placeholder="Hey Chaitanya, let's collaborate on..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <i class="ri-send-plane-2-fill"></i> Send Message
+          </button>
+          <p class="form-note" id="formNote" style="display:none"></p>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       FOOTER
+  ============================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo"><span class="lb">&lt;</span>CS<span class="lb">/&gt;</span></div>
+      <p class="footer-copy">Designed &amp; built by <span class="hl">Chaitanya Singh</span> · 2024</p>
+      <div class="footer-socials">
+        <a href="https://github.com"   target="_blank" rel="noopener" aria-label="GitHub"><i class="ri-github-fill"></i></a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ri-linkedin-box-fill"></i></a>
+        <a href="mailto:chaitanyasingh1811@gmail.com" aria-label="Email"><i class="ri-mail-fill"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="Back to top">
+    <i class="ri-arrow-up-line"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
